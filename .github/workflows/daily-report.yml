@@ -1,0 +1,38 @@
+# 毎日 MAST / DJA の新着データレポートを作り、GitHub Issue として投稿する。
+# GitHub の通知設定でメールが届く。公開リポジトリなら完全無料、
+# 非公開でも 1 回数分 × 30 日 ≈ 月 60〜100 分で無料枠 (2,000 分/月) に収まる。
+name: daily-report
+on:
+  schedule:
+    - cron: "0 6 * * *"    # 毎日 06:00 UTC = ドイツ冬時間 7:00 (夏時間は 8:00)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Build report
+        run: astrodl report --state state --watch watchlist.toml --out reports/$(date -u +%F).md
+      - name: Commit state + report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state reports
+          git commit -m "daily report $(date -u +%F)" || echo "no changes"
+          git push
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=reports/$(date -u +%F).md
+          head -c 60000 "$f" > body.md
+          gh issue create --title "新着データ $(date -u +%F)" --body-file body.md --label daily-report \
+            || gh issue create --title "新着データ $(date -u +%F)" --body-file body.md

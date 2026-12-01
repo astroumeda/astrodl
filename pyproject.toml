@@ -1,0 +1,16 @@
+[project]
+name = "astrodl"
+version = "0.1.0"
+description = "Fast parallel downloader and daily new-data report for MAST (JWST/HST) and DJA"
+requires-python = ">=3.11"
+dependencies = ["requests", "pandas", "numpy"]
+
+[project.scripts]
+astrodl = "astrodl.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["astrodl"]

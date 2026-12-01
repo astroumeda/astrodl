@@ -1,0 +1,13 @@
+# 日次レポートで強調表示する条件（自由に編集してください）
+instruments = ["NIRSPEC"]   # 装置名の前方一致 (NIRSPEC/MSA, NIRSPEC/IFU, NIRSPEC/SLIT ...)
+programs = []               # 注目プログラムID 例: ["1181", "4233"]
+targets  = []               # target_name の部分一致 例: ["J0100+2802"]
+keywords = []               # 観測タイトル/ターゲット名の部分一致 例: ["quasar", "QSO"]
+dja_z_range = [6.0, 12.0]   # DJA新着で grade>=3 かつこの z 範囲を強調
+
+# 座標で強調したい場合（例）
+# [[cones]]
+# name = "J0100+2802"
+# ra = 15.0543
+# dec = 28.0405
+# radius_arcmin = 2.0
