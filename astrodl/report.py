@@ -114,7 +114,9 @@ def mast_section(state, watch, days, collections, max_age_days=550):
                 tgs = ", ".join(tg[:4]) + (f" (+{len(tg) - 4})" if len(tg) > 4 else "")
                 title = (rs[0].get("obs_title") or "")[:70]
                 rel = _mjd_to_iso(max(r["t_obs_release"] for r in rs))
-                lines.append(f"| [{pid}](https://www.stsci.edu/cgi-bin/get-proposal-info?id={pid}&observatory={coll}) "
+                plink = (f"[{pid}](https://www.stsci.edu/{coll.lower()}-program-info/program/?program={pid})"
+                         if pid.isdigit() else pid)
+                lines.append(f"| {plink} "
                              f"| {rs[0].get('proposal_pi') or ''} | {title} | {inst} | {len(rs)} | {tgs} | {rel} |")
             lines.append("")
     # keep only ids that could still fall in the query window
